@@ -1,0 +1,116 @@
+<div class="analyzer">
+  <div class="analyzer-container">
+    <div class="analyzer-header">
+      <app-button variant="secondary" size="sm" (clicked)="onBack()">
+        ← Back
+      </app-button>
+    </div>
+
+    <h1 class="analyzer-title">Analyze Feedback</h1>
+
+    @if (isDemoMode()) {
+      <div class="analyzer-demo-notice">
+        <svg class="notice-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+        </svg>
+        <span>Running in demo mode (no API key configured)</span>
+      </div>
+    }
+
+    <app-card title="Input" subtitle="Paste or type feedback to analyze" [padding]="'lg'">
+      <div class="analyzer-input">
+        <app-textarea
+          label="Feedback content"
+          placeholder="Paste customer feedback, reviews, tickets, or NPS comments here...
+
+Example:
+- The login process is too complicated
+- Great app but needs dark mode
+- Slow loading times on mobile
+- Would love SSO integration"
+          [rows]="10"
+          [maxLength]="5000"
+          [(ngModel)]="input"
+        ></app-textarea>
+      </div>
+
+      <div class="analyzer-actions">
+        <div class="analyzer-actions-left">
+          <app-button variant="secondary" (clicked)="onLoadSampleData()">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+              <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
+            </svg>
+            Load Sample (10 items)
+          </app-button>
+          <app-button variant="ghost" (clicked)="onClear()">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+            </svg>
+            Clear
+          </app-button>
+        </div>
+        <app-button
+          variant="primary"
+          [disabled]="!input() || isAnalyzing()"
+          (clicked)="onAnalyze()"
+        >
+          @if (isAnalyzing()) {
+            <span class="spinner"></span>
+            Processing...
+          } @else {
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+            </svg>
+            Analyze
+          }
+        </app-button>
+      </div>
+    </app-card>
+
+    @if (isAnalyzing()) {
+      <app-card title="Analyzing your feedback..." [padding]="'lg'">
+        <div class="analyzer-loading">
+          <div class="loading-animation">
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+          </div>
+          <p class="analyzer-loading-text">Processing feedback with AI...</p>
+          <p class="analyzer-loading-subtext">This may take a few seconds</p>
+        </div>
+      </app-card>
+    }
+
+    @if (error()) {
+      <app-card [padding]="'lg'">
+        <div class="analyzer-error">
+          <svg class="error-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+          </svg>
+          <div class="error-content">
+            <strong>Analysis Error</strong>
+            <p>{{ error() }}</p>
+          </div>
+        </div>
+      </app-card>
+    }
+
+    <div class="analyzer-metrics">
+      <div class="metric-card">
+        <span class="metric-label">Estimated Cost</span>
+        <span class="metric-value">~ $0.01</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-card">
+        <span class="metric-label">Est. Time</span>
+        <span class="metric-value">~ 3-5s</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-card">
+        <span class="metric-label">Cache Hit</span>
+        <span class="metric-value">{{ metrics.getCacheHitRate() }}%</span>
+      </div>
+    </div>
+  </div>
+</div>

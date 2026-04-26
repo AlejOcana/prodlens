@@ -1,0 +1,13 @@
+<button
+  type="button"
+  [ngClass]="getButtonClasses()"
+  [class.full-width]="fullWidth"
+  [class.loading]="loading"
+  [disabled]="disabled || loading"
+  (click)="onClick()"
+>
+  @if (loading) {
+    <span class="spinner"></span>
+  }
+  <ng-content></ng-content>
+</button>

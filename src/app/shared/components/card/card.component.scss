@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #1e293b;
+  margin: 0 0 0.25rem 0;
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+.card-padding-none .card-header,
+.card-padding-none .card-content {
+  padding: 0;
+}
+
+.card-padding-sm .card-header,
+.card-padding-sm .card-content {
+  padding: 0.75rem;
+}
+
+.card-padding-md .card-header,
+.card-padding-md .card-content {
+  padding: 1rem;
+}
+
+.card-padding-lg .card-header,
+.card-padding-lg .card-content {
+  padding: 1.5rem;
+}
+
+.card-hoverable {
+  cursor: pointer;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.card-hoverable:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  transform: translateY(-2px);
+}

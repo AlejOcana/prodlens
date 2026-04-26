@@ -1,0 +1,17 @@
+@if (label) {
+  <label class="label">{{ label }}</label>
+}
+<input
+  [type]="type"
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [readonly]="readonly"
+  class="field"
+  [class.field-error]="error"
+  [value]="value"
+  (input)="onInputChange($event)"
+  (blur)="onBlur()"
+/>
+@if (error) {
+  <span class="error">{{ error }}</span>
+}

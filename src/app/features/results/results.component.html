@@ -1,0 +1,139 @@
+<div class="results">
+  <div class="results-container">
+    <div class="results-header">
+      <app-button variant="secondary" size="sm" (clicked)="onBack()">
+        ← Back to Dashboard
+      </app-button>
+    </div>
+
+    <h1 class="results-title">Analysis Results</h1>
+
+    @if (run(); as currentRun) {
+      <div class="results-summary">
+        <app-card [padding]="'lg'">
+          <div class="summary-header">
+            <h2 class="summary-title">
+              <svg class="summary-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 0v12h8V4H6z" clip-rule="evenodd" />
+                <path d="M4.5 7h11v1.5h-11V7zm0 3h11v1.5h-11v-1.5z" />
+              </svg>
+              Executive Summary
+            </h2>
+            <span class="summary-badge">Completed</span>
+          </div>
+          <p class="summary-text">{{ currentRun.summary }}</p>
+          <div class="summary-meta">
+            <div class="meta-item">
+              <span class="meta-label">Analysis ID</span>
+              <span class="meta-value">{{ currentRun.id }}</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <span class="meta-label">Cost</span>
+              <span class="meta-value">${{ currentRun.cost }}</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <span class="meta-label">Tokens Used</span>
+              <span class="meta-value">{{ currentRun.tokens }}</span>
+            </div>
+          </div>
+        </app-card>
+      </div>
+
+      @if (hasValidPainPoints()) {
+        <section class="results-pain-points">
+          <h2 class="results-section-title">
+            <svg class="section-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M8.257 3.037c.895-.61 1.448-1.855 1.448-3.014A3.504 3.504 0 006.002 1.5 3.522 3.522 0 002.5 5c0 1.516.862 2.766 2.148 3.618-.123.502-.214.897-.285 1.192-.076.31-.165.39-.235.52a1.463 1.463 0 00.264 1.423c.085.09.158.18.215.27.18.345.29.75.29 1.203 0 1.593-1.2 2.753-2.763 3.015A3.483 3.483 0 013.5 15c0-1.413.777-2.662 1.936-3.303.168-.093.335-.18.495-.271.18-.104.33-.226.44-.368.14-.18.237-.375.287-.573.048-.19.07-.38.07-.58 0-.32-.055-.6-.152-.852A2.515 2.515 0 013.5 10.5c0-1.086.458-2.066 1.197-2.77.19-.183.416-.37.665-.548.136-.097.28-.19.426-.282A2.513 2.513 0 018.257 3.037zM10 11a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            Pain Points
+          </h2>
+          <p class="results-section-subtitle">Issues frequently mentioned by users</p>
+          <div class="pain-points-grid">
+            @for (pp of validPainPoints(); track pp.topic) {
+              <app-card [hoverable]="true" [padding]="'lg'">
+                <div class="pain-point">
+                  <div class="pain-point-header">
+                    <span class="pain-point-topic">{{ pp.topic }}</span>
+                    <span class="pain-point-frequency">
+                      <span class="frequency-count">{{ pp.frequency }}</span>
+                      mentions
+                    </span>
+                  </div>
+                  <p class="pain-point-evidence">"{{ pp.evidence }}"</p>
+                </div>
+              </app-card>
+            }
+          </div>
+        </section>
+      }
+
+      @if (currentRun.recommendations && currentRun.recommendations.length > 0) {
+        <section class="results-recommendations">
+          <h2 class="results-section-title">
+            <svg class="section-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M6.267 3.455a3.065 3.065 0 001.745-.723 3.065 3.065 0 013.976 0 3.065 3.065 0 001.745.723 3.065 3.065 0 012.813 2.813c.501.501.777 1.174.777 1.91 0 .736-.276 1.41-.777 1.91a3.065 3.065 0 01-1.745.723 3.065 3.065 0 01-3.976 0 3.065 3.065 0 01-1.745-.723 3.065 3.065 0 01-2.813-2.813c-.501-.501-.777-1.174-.777-1.91 0-.736.276-1.41.777-1.91a3.065 3.065 0 011.745-.723zM10 11.5a.75.75 0 01.75.75v2.5a.75.75 0 01-1.5 0v-2.5a.75.75 0 01.75-.75zm0-8.5a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5a.75.75 0 01.75-.75z" clip-rule="evenodd" />
+            </svg>
+            Recommended Actions
+          </h2>
+          <div class="recommendations-badge">
+            <span class="badge-count">{{ currentRun.recommendations.length }}</span>
+            <span class="badge-text">action{{ currentRun.recommendations.length !== 1 ? 's' : '' }} identified</span>
+          </div>
+          <div class="recommendations-list">
+            @for (rec of currentRun.recommendations; track rec.action) {
+              <app-card [hoverable]="true" [padding]="'lg'">
+                <div class="recommendation" [class.recommendation--high]="rec.priority === 'high'" [class.recommendation--medium]="rec.priority === 'medium'" [class.recommendation--low]="rec.priority === 'low'">
+                  <div class="recommendation-header">
+                    <span class="recommendation-priority">{{ rec.priority }}</span>
+                    <span class="recommendation-action">{{ rec.action }}</span>
+                  </div>
+                  <p class="recommendation-justification">{{ rec.justification }}</p>
+                </div>
+              </app-card>
+            }
+          </div>
+        </section>
+      } @else {
+        <section class="results-recommendations">
+          <h2 class="results-section-title">
+            <svg class="section-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M6.267 3.455a3.065 3.065 0 001.745-.723 3.065 3.065 0 013.976 0 3.065 3.065 0 001.745.723 3.065 3.065 0 012.813 2.813c.501.501.777 1.174.777 1.91 0 .736-.276 1.41-.777 1.91a3.065 3.065 0 01-1.745.723 3.065 3.065 0 01-3.976 0 3.065 3.065 0 01-1.745-.723 3.065 3.065 0 01-2.813-2.813c-.501-.501-.777-1.174-.777-1.91 0-.736.276-1.41.777-1.91a3.065 3.065 0 011.745-.723zM10 11.5a.75.75 0 01.75.75v2.5a.75.75 0 01-1.5 0v-2.5a.75.75 0 01.75-.75zm0-8.5a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5a.75.75 0 01.75-.75z" clip-rule="evenodd" />
+            </svg>
+            Recommended Actions
+          </h2>
+          <app-card [padding]="'lg'" [hoverable]="true">
+            <div class="recommendation placeholder">
+              <div class="placeholder-header">
+                <span class="recommendation-priority">No Data</span>
+              </div>
+              <p class="recommendation-action">No recommendations available for this analysis.</p>
+              <p class="recommendation-justification">The analysis didn't identify specific actionable recommendations.</p>
+            </div>
+          </app-card>
+        </section>
+      }
+
+      <div class="results-disclaimer">
+        <svg class="disclaimer-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        <p>AI-generated analysis. Results may contain inaccuracies. Please validate before acting on these recommendations.</p>
+      </div>
+    } @else {
+      <app-card [padding]="'lg'">
+        <div class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 9.22a.75.75 0 01-1.06 0l-2-2a.75.75 0 011.06-1.06L8 9.94l1.94-1.94a.75.75 0 011.06 1.06l-2 2z" clip-rule="evenodd" />
+          </svg>
+          <p class="empty-message">No results found for this analysis.</p>
+          <p class="empty-submessage">The analysis you're looking for doesn't exist or has been removed.</p>
+          <app-button variant="primary" (clicked)="onBack()">
+            Back to Dashboard
+          </app-button>
+        </div>
+      </app-card>
+    }
+  </div>
+</div>

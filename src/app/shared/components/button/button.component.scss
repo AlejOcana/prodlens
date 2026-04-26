@@ -1,0 +1,108 @@
+:host {
+  display: inline-flex;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all 150ms ease;
+  border: none;
+  outline: none;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Variants */
+button.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+button.secondary {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #64748b;
+}
+
+button.ghost {
+  background: transparent;
+  color: #64748b;
+}
+
+button.ghost:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+button.danger {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+button.danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+/* Sizes */
+button.sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+button.md {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+button.lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+button.full-width {
+  width: 100%;
+}
+
+button.loading {
+  cursor: wait;
+  position: relative;
+}
+
+/* Spinner */
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

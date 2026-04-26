@@ -1,0 +1,17 @@
+@if (label) {
+  <label class="label">{{ label }}</label>
+}
+<textarea
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [rows]="rows"
+  [attr.maxlength]="maxLength"
+  class="field"
+  [class.field-error]="error"
+  [value]="value"
+  (input)="onInputChange($event)"
+  (blur)="onBlur()"
+></textarea>
+@if (error) {
+  <span class="error">{{ error }}</span>
+}

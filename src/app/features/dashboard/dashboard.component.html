@@ -1,0 +1,138 @@
+<div class="dashboard">
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <div class="dashboard-title-area">
+        <h1 class="dashboard-title">ProdLens</h1>
+        <p class="dashboard-subtitle">AI-powered product feedback analysis</p>
+      </div>
+      <app-button variant="primary" (clicked)="onAnalyzeFeedback()">
+        <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+        </svg>
+        Analyze Feedback
+      </app-button>
+    </header>
+
+    <section class="dashboard-stats">
+      <app-card title="Overview" subtitle="Feedback summary" [padding]="'lg'">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--primary">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5z" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ totalFeedback }}</span>
+              <span class="stat-label">Total Items</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--review">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 13V5a2 2 0 00-2-2H4a2 2 0 00-2 2v8a2 2 0 002 2h3l3 3 3-3h3a2 2 0 002-2zM5 7a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h3a1 1 0 100-2H6z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ sourceStats['review'] || 0 }}</span>
+              <span class="stat-label">Reviews</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--ticket">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.065 3.065 0 001.745-.723 3.065 3.065 0 013.976 0 3.065 3.065 0 001.745.723 3.065 3.065 0 012.813 2.813c.501.501.777 1.174.777 1.91 0 .736-.276 1.41-.777 1.91a3.065 3.065 0 01-1.745.723 3.065 3.065 0 01-3.976 0 3.065 3.065 0 01-1.745-.723 3.065 3.065 0 01-2.813-2.813c-.501-.501-.777-1.174-.777-1.91 0-.736.276-1.41.777-1.91a3.065 3.065 0 011.745-.723z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ sourceStats['ticket'] || 0 }}</span>
+              <span class="stat-label">Tickets</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon--nps">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm-1 9a2 2 0 012-2h5v5a2 2 0 01-4 0v-5H2a2 2 0 01-2-2v-4zm2-1a1 1 0 00-1 1v4a1 1 0 001 1h5v-5H4a1 1 0 00-1 1v-4z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ sourceStats['nps'] || 0 }}</span>
+              <span class="stat-label">NPS</span>
+            </div>
+          </div>
+        </div>
+      </app-card>
+
+      <app-card title="Sources" subtitle="By origin" [padding]="'lg'">
+        <div class="source-list">
+          @for (entry of sourceStats | keyvalue; track entry.key) {
+            <div class="source-item" [class.source-item--total]="entry.key === 'total'">
+              <div class="source-item-left">
+                <div class="source-item-icon" [ngClass]="'source-item-icon--' + entry.key">
+                  @switch (entry.key) {
+                    @case ('review') {
+                      <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 13V5a2 2 0 00-2-2H4a2 2 0 00-2 2v8a2 2 0 002 2h3l3 3 3-3h3a2 2 0 002-2zM5 7a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h3a1 1 0 100-2H6z" clip-rule="evenodd" />
+                      </svg>
+                    }
+                    @case ('ticket') {
+                      <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M6.267 3.455a3.065 3.065 0 001.745-.723 3.065 3.065 0 013.976 0 3.065 3.065 0 001.745.723 3.065 3.065 0 012.813 2.813c.501.501.777 1.174.777 1.91 0 .736-.276 1.41-.777 1.91a3.065 3.065 0 01-1.745.723 3.065 3.065 0 01-3.976 0 3.065 3.065 0 01-1.745-.723 3.065 3.065 0 01-2.813-2.813c-.501-.501-.777-1.174-.777-1.91 0-.736.276-1.41.777-1.91a3.065 3.065 0 011.745-.723z" clip-rule="evenodd" />
+                      </svg>
+                    }
+                    @case ('nps') {
+                      <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm-1 9a2 2 0 012-2h5v5a2 2 0 01-4 0v-5H2a2 2 0 01-2-2v-4zm2-1a1 1 0 00-1 1v4a1 1 0 001 1h5v-5H4a1 1 0 00-1 1v-4z" clip-rule="evenodd" />
+                      </svg>
+                    }
+                    @case ('support') {
+                      <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 0c0 .763-.33 1.21-.828 1.568A2.984 2.984 0 0114.172 12H12a5 5 0 01-1-9.75 5 5 0 019.75-1c.593.082 1.177.264 1.706.457A2.984 2.984 0 0116 8h-.001v2zM11.297 5.217a1 1 0 011.403.502 1 1 0 01-.502 1.403 1 1 0 01-1.403-.502 1 1 0 01.502-1.403zm.002 8.565a1 1 0 01-1.403-.502 1 1 0 01.502-1.403 1 1 0 011.403.502 1 1 0 01-.502 1.403z" clip-rule="evenodd" />
+                      </svg>
+                    }
+                    @default {
+                      <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4 2a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H4zm0 2v8h8V4H4z" clip-rule="evenodd" />
+                      </svg>
+                    }
+                  }
+                </div>
+                <span class="source-item-label">{{ sourceLabels[entry.key] || entry.key }}</span>
+              </div>
+              <span class="source-item-value">{{ entry.value }}</span>
+            </div>
+          }
+        </div>
+      </app-card>
+    </section>
+
+    <section class="dashboard-recent">
+      <app-card title="Recent Feedback" subtitle="Latest feedback items" [padding]="'none'">
+        <div class="feedback-table">
+          <div class="feedback-table-header">
+            <span class="header-source">Source</span>
+            <span class="header-content">Content</span>
+            <span class="header-action"></span>
+          </div>
+          <div class="feedback-table-body">
+            @for (item of recentFeedback(); track item.id) {
+              <div class="feedback-table-row" (click)="onViewDetails(item.id)">
+                <span class="feedback-table-source">
+                  <span class="source-badge" [ngClass]="'source-badge--' + item.source">
+                    {{ sourceLabels[item.source] }}
+                  </span>
+                </span>
+                <span class="feedback-table-content">{{ item.content }}</span>
+                <span class="feedback-table-action">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+      </app-card>
+    </section>
+  </div>
+</div>
