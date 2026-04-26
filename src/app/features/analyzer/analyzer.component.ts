@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { FeedbackService, LlmService, MetricsService } from '../../core/services';
-import { ButtonComponent, CardComponent, TextareaComponent, SkeletonComponent } from '../../shared/components';
+import { ButtonComponent, CardComponent, TextareaComponent } from '../../shared/components';
 import { AnalysisRun } from '../../core/models';
 
 @Component({
   selector: 'app-analyzer',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, ButtonComponent, CardComponent, TextareaComponent, SkeletonComponent],
+  imports: [CommonModule, RouterModule, FormsModule, ButtonComponent, CardComponent, TextareaComponent],
   templateUrl: './analyzer.component.html',
   styleUrl: './analyzer.component.scss',
 })

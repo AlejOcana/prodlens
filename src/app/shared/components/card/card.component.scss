@@ -33,7 +33,10 @@
   padding: 1rem;
 }
 
-.card-padding-none .card-header,
+.card-padding-none .card-header {
+  padding: 1rem 1rem 0.75rem 1rem;
+}
+
 .card-padding-none .card-content {
   padding: 0;
 }

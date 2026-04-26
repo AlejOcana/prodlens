@@ -1,6 +1,5 @@
 // Feedback Service - Data access layer
-import { Injectable, inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Injectable } from '@angular/core';
 import { UserFeedback, FeedbackSource } from '../models';
 import mockData from '../../data/mock-feedback.json';
 
@@ -8,7 +7,6 @@ import mockData from '../../data/mock-feedback.json';
   providedIn: 'root',
 })
 export class FeedbackService {
-  private readonly platformId = inject(PLATFORM_ID);
   private feedbackCache: UserFeedback[] | null = null;
 
   getFeedback(): UserFeedback[] {

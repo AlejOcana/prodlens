@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import '@angular/compiler';
 
 export default defineConfig({
   test: {
@@ -9,5 +10,6 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
     },
+    setupFiles: ['src/test/setup.ts'],
   },
 });

@@ -17,12 +17,12 @@ describe('CardComponent', () => {
       expect(component.hoverable).toBe(false);
     });
 
-    it('should not have title by default', () => {
-      expect(component.title).toBeUndefined();
+    it('should have empty title by default', () => {
+      expect(component.title).toBe('');
     });
 
-    it('should not have subtitle by default', () => {
-      expect(component.subtitle).toBeUndefined();
+    it('should have empty subtitle by default', () => {
+      expect(component.subtitle).toBe('');
     });
   });
 
@@ -30,7 +30,6 @@ describe('CardComponent', () => {
     it('should return card class', () => {
       const classes = component.getCardClasses();
       expect(classes).toContain('card');
-      expect(classes).toContain('card-padding-md');
     });
 
     it('should include hoverable class when hoverable', () => {

@@ -15,7 +15,7 @@ export class CardComponent {
   @Input() hoverable = false;
 
   getCardClasses(): string {
-    const classes: string[] = [];
+    const classes = ['card'];
     if (this.padding && this.padding !== 'md') {
       classes.push(`card-padding-${this.padding}`);
     }

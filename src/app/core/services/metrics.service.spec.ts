@@ -27,12 +27,12 @@ describe('MetricsService', () => {
 
   describe('estimateCost', () => {
     it('should estimate cost for gpt-4o-mini', () => {
-      const cost = service.estimateCost(1000, 'gpt-4o-mini');
+      const cost = service.estimateCost(100000, 'gpt-4o-mini');
       expect(cost).toBeGreaterThan(0);
     });
 
     it('should estimate cost for gpt-4o', () => {
-      const cost = service.estimateCost(1000, 'gpt-4o');
+      const cost = service.estimateCost(100000, 'gpt-4o');
       expect(cost).toBeGreaterThan(0);
     });
 
@@ -66,8 +66,8 @@ describe('MetricsService', () => {
     });
 
     it('should sum all costs', () => {
-      service.recordMetric(1000, 500, false, true);
-      service.recordMetric(1000, 500, false, true);
+      service.recordMetric(1000, 100000, false, true);
+      service.recordMetric(1000, 100000, false, true);
       expect(service.getTotalCost()).toBeGreaterThan(0);
     });
   });

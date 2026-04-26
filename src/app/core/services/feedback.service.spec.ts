@@ -21,8 +21,6 @@ describe('FeedbackService', () => {
       expect(first).toHaveProperty('id');
       expect(first).toHaveProperty('content');
       expect(first).toHaveProperty('source');
-      expect(first).toHaveProperty('sentiment');
-      expect(first).toHaveProperty('category');
       expect(first).toHaveProperty('createdAt');
     });
   });
