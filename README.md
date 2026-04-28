@@ -35,8 +35,8 @@ Unlike generic chatbot demos, this project shows:
 
 ```bash
 cd prodlens
-npm install
-npm start
+pnpm install
+pnpm start
 ```
 
 Open http://localhost:4200
