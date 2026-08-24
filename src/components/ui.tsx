@@ -104,7 +104,7 @@ export function CategoryDonut({
               cy={size / 2}
               r={r}
               fill="none"
-              stroke={CATEGORY_COLORS[category]}
+              style={{ stroke: CATEGORY_COLORS[category] }}
               strokeWidth={stroke}
               strokeDasharray={`${Math.max(dash - 2, 0)} ${c - dash + 2}`}
               strokeDashoffset={-offset}

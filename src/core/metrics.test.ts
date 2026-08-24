@@ -8,13 +8,20 @@ describe("metrics", () => {
   });
 
   it("prices gpt-4o-mini at $0.15/1M in and $0.60/1M out", () => {
-    const cost = estimateCostUsd("gpt-4o-mini", 1_000_000, 1_000_000);
+    const cost = estimateCostUsd("openai", "gpt-4o-mini", 1_000_000, 1_000_000);
     expect(cost).toBeCloseTo(0.75, 5);
   });
 
   it("prices gpt-4o at $2.50/1M in and $10/1M out", () => {
-    const cost = estimateCostUsd("gpt-4o", 1_000_000, 1_000_000);
+    const cost = estimateCostUsd("openai", "gpt-4o", 1_000_000, 1_000_000);
     expect(cost).toBeCloseTo(12.5, 5);
+  });
+
+  it("prices OpenCode Zen free models at zero", () => {
+    const cost = estimateCostUsd("opencode-zen", "big-pickle", 1_000_000, 1_000_000);
+    expect(cost).toBe(0);
+    const cost2 = estimateCostUsd("opencode-zen", "nemotron-3-ultra-free", 500_000, 500_000);
+    expect(cost2).toBe(0);
   });
 
   it("counts api calls but not cache hits", () => {
@@ -37,7 +44,7 @@ describe("metrics", () => {
     const m = emptyMetrics();
     m.inputTokens = 100_000;
     m.outputTokens = 50_000;
-    finalizeCost(m, "gpt-4o-mini");
+    finalizeCost(m, "openai", "gpt-4o-mini");
     // 0.1M * 0.15 + 0.05M * 0.60 = 0.015 + 0.03
     expect(m.estimatedCostUsd).toBeCloseTo(0.045, 6);
   });

@@ -22,6 +22,25 @@
   --warn: #fbbf24;
   --danger: #f87171;
 
+  --cat-bug: #f87171;
+  --cat-feature: #a78bfa;
+  --cat-ux_ui: #fbbf24;
+  --cat-performance: #f472b6;
+  --cat-pricing: #2dd4bf;
+  --cat-documentation: #818cf8;
+  --cat-support: #4ade80;
+  --cat-other: #94a3b8;
+
+  --sent-positive: #4ade80;
+  --sent-neutral: #fbbf24;
+  --sent-negative: #f87171;
+
+  --btn-primary-bg: #8b5cf6;
+  --btn-primary-bg-hover: #7c3aed;
+  --btn-primary-fg: #ffffff;
+  --topbar-bg: rgba(11, 13, 20, 0.82);
+  --selection-bg: rgba(139, 92, 246, 0.35);
+
   --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
   --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -30,6 +49,50 @@
   --radius: 14px;
 
   --container: 76rem;
+}
+
+/* ============ Light theme ============ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-0: #f7f8fc;
+  --bg-1: #ffffff;
+  --bg-2: #eceef5;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.16);
+
+  --text-hi: #12141d;
+  --text-mid: #454c60;
+  --text-low: #626b80;
+
+  --ai: #7c3aed;
+  --ai-soft: #6d28d9;
+  --ai-deep: #5b21b6;
+  --ai-dim: rgba(124, 58, 237, 0.08);
+  --data: #0891b2;
+
+  --ok: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+
+  --cat-bug: #dc2626;
+  --cat-feature: #7c3aed;
+  --cat-ux_ui: #d97706;
+  --cat-performance: #db2777;
+  --cat-pricing: #0d9488;
+  --cat-documentation: #4f46e5;
+  --cat-support: #16a34a;
+  --cat-other: #64748b;
+
+  --sent-positive: #16a34a;
+  --sent-neutral: #d97706;
+  --sent-negative: #dc2626;
+
+  --btn-primary-bg: #7c3aed;
+  --btn-primary-bg-hover: #6d28d9;
+  --btn-primary-fg: #ffffff;
+  --topbar-bg: rgba(247, 248, 252, 0.85);
+  --selection-bg: rgba(124, 58, 237, 0.18);
 }
 
 /* ============ Reset & base ============ */
@@ -79,7 +142,7 @@ select {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.35);
+  background: var(--selection-bg);
 }
 
 :focus-visible {
@@ -107,6 +170,12 @@ select {
   background:
     radial-gradient(48rem 26rem at 85% -8%, rgba(139, 92, 246, 0.09), transparent 60%),
     radial-gradient(36rem 22rem at 0% 110%, rgba(34, 211, 238, 0.05), transparent 60%);
+}
+
+:root[data-theme="light"] .app-bg {
+  background:
+    radial-gradient(48rem 26rem at 85% -8%, rgba(124, 58, 237, 0.06), transparent 60%),
+    radial-gradient(36rem 22rem at 0% 110%, rgba(8, 145, 178, 0.04), transparent 60%);
 }
 
 /* ============ Layout ============ */

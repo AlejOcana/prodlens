@@ -33,14 +33,14 @@ export const CATEGORY_LABELS: Record<FeedbackCategory, string> = {
 };
 
 export const CATEGORY_COLORS: Record<FeedbackCategory, string> = {
-  bug: "#f87171",
-  feature_request: "#a78bfa",
-  ux_ui: "#fbbf24",
-  performance: "#f472b6",
-  pricing: "#2dd4bf",
-  documentation: "#818cf8",
-  support: "#4ade80",
-  other: "#94a3b8",
+  bug: "var(--cat-bug)",
+  feature_request: "var(--cat-feature)",
+  ux_ui: "var(--cat-ux_ui)",
+  performance: "var(--cat-performance)",
+  pricing: "var(--cat-pricing)",
+  documentation: "var(--cat-documentation)",
+  support: "var(--cat-support)",
+  other: "var(--cat-other)",
 };
 
 export const SENTIMENT_LABELS: Record<Sentiment, string> = {
@@ -50,10 +50,74 @@ export const SENTIMENT_LABELS: Record<Sentiment, string> = {
 };
 
 export const SENTIMENT_COLORS: Record<Sentiment, string> = {
-  positive: "#4ade80",
-  neutral: "#fbbf24",
-  negative: "#f87171",
+  positive: "var(--sent-positive)",
+  neutral: "var(--sent-neutral)",
+  negative: "var(--sent-negative)",
 };
+
+/* ---------- LLM providers ---------- */
+
+export type ProviderId = "opencode-zen" | "openai";
+
+export interface ProviderInfo {
+  id: ProviderId;
+  label: string;
+  endpoint: string;
+  needsKey: boolean;
+  note: string;
+}
+
+export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
+  "opencode-zen": {
+    id: "opencode-zen",
+    label: "OpenCode Zen",
+    endpoint: "https://opencode.ai/zen/v1/chat/completions",
+    needsKey: true,
+    note: "Free models — requires a free API key from opencode.ai/auth (no billing).",
+  },
+  openai: {
+    id: "openai",
+    label: "OpenAI",
+    endpoint: "https://api.openai.com/v1/chat/completions",
+    needsKey: true,
+    note: "Requires your own API key (stored only in this browser).",
+  },
+};
+
+export interface ModelInfo {
+  id: string;
+  label: string;
+  priceIn: number; // USD per 1M input tokens
+  priceOut: number; // USD per 1M output tokens
+}
+
+/** Used when the live /models fetch is unavailable. */
+export const ZEN_FALLBACK_MODELS: ModelInfo[] = [
+  { id: "big-pickle", label: "Big Pickle — free", priceIn: 0, priceOut: 0 },
+  { id: "nemotron-3-ultra-free", label: "Nemotron 3 Ultra — free", priceIn: 0, priceOut: 0 },
+  { id: "deepseek-v4-flash-free", label: "DeepSeek V4 Flash — free", priceIn: 0, priceOut: 0 },
+  { id: "mimo-v2.5-free", label: "MiMo-V2.5 — free", priceIn: 0, priceOut: 0 },
+  { id: "hy3-free", label: "Hy3 — free", priceIn: 0, priceOut: 0 },
+];
+
+export const OPENAI_MODELS: ModelInfo[] = [
+  { id: "gpt-4o-mini", label: "gpt-4o-mini — $0.15/$0.60 per 1M", priceIn: 0.15, priceOut: 0.6 },
+  { id: "gpt-4o", label: "gpt-4o — $2.50/$10 per 1M", priceIn: 2.5, priceOut: 10 },
+];
+
+export function isFreeModel(model: string): boolean {
+  return model.includes("free") || model === "big-pickle";
+}
+
+export function modelPricing(provider: ProviderId, model: string): { priceIn: number; priceOut: number } {
+  if (provider === "opencode-zen") {
+    if (isFreeModel(model)) return { priceIn: 0, priceOut: 0 };
+    const known = OPENAI_MODELS.find((m) => m.id === model);
+    return known ? { priceIn: known.priceIn, priceOut: known.priceOut } : { priceIn: 0, priceOut: 0 };
+  }
+  const known = OPENAI_MODELS.find((m) => m.id === model);
+  return known ? { priceIn: known.priceIn, priceOut: known.priceOut } : { priceIn: 0, priceOut: 0 };
+}
 
 /** Result of analyzing a single feedback item (one LLM call in live mode). */
 export interface ItemAnalysis {
@@ -119,15 +183,7 @@ export interface AnalysisRun {
 }
 
 export interface Settings {
+  provider: ProviderId;
   apiKey: string;
   model: string;
-}
-
-export const MODELS = [
-  { id: "gpt-4o-mini", label: "gpt-4o-mini", priceIn: 0.15, priceOut: 0.6 },
-  { id: "gpt-4o", label: "gpt-4o", priceIn: 2.5, priceOut: 10 },
-] as const;
-
-export function modelPricing(model: string): { priceIn: number; priceOut: number } {
-  return MODELS.find((m) => m.id === model) ?? MODELS[0];
 }

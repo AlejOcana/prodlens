@@ -124,15 +124,27 @@ export function AnalyzerView() {
           </div>
 
           <p className="hint" style={{ marginTop: "1rem" }}>
-            {state.settings.apiKey ? (
+            {state.settings.provider === "opencode-zen" ? (
+              state.settings.apiKey ? (
+                <>
+                  <b>Live mode</b> — analyzing with OpenCode Zen (
+                  <b>{state.settings.model}</b>, free tier). Configure the backend in <b>Settings</b>.
+                </>
+              ) : (
+                <>
+                  <b>Zen without key</b> — live calls need a free key from{" "}
+                  <b>opencode.ai/auth</b>; until then items run through the heuristic engine and show as{" "}
+                  <b>degraded</b>.
+                </>
+              )
+            ) : state.settings.apiKey ? (
               <>
-                <b>Live mode</b> — calls OpenAI ({state.settings.model}) directly from the browser. Add no
-                key to explore in demo mode.
+                <b>Live mode</b> — calls OpenAI (<b>{state.settings.model}</b>) directly from the browser.
               </>
             ) : (
               <>
                 <b>Demo mode</b> — runs the deterministic heuristic engine with simulated latency. Add an
-                OpenAI key in <b>Settings</b> for live LLM analysis.
+                OpenAI key in <b>Settings</b> for live LLM analysis, or switch to OpenCode Zen (free).
               </>
             )}
           </p>

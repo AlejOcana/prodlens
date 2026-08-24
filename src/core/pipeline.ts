@@ -5,6 +5,7 @@
  * Any live failure degrades gracefully to the heuristic engine, flagged as `degraded`.
  */
 import { callValidated, type LlmConfig } from "./llm";
+import { PROVIDERS } from "./types";
 import { appCache } from "./cache";
 import { emptyMetrics, estimateTokens, finalizeCost, recordCall } from "./metrics";
 import { analyzeItemSimulated, batchInsightsSimulated } from "./simulate";
@@ -14,6 +15,7 @@ import type {
   BatchInsights,
   FeedbackItem,
   ItemAnalysis,
+  ProviderId,
   RunMetrics,
   RunPhase,
 } from "./types";
@@ -25,8 +27,9 @@ export interface PipelineCallbacks {
 }
 
 export interface RunOptions {
+  provider: ProviderId;
   model: string;
-  apiKey: string; // empty string = demo mode
+  apiKey: string; // only required for providers that need a key
   signal?: AbortSignal;
   /** demo pacing */
   demoSpeed?: number; // multiplier, 1 = normal
@@ -50,7 +53,9 @@ export async function runAnalysis(
   opts: RunOptions,
   cb: PipelineCallbacks,
 ): Promise<AnalysisRun> {
-  const demo = opts.apiKey.trim().length === 0;
+  // demo mode only applies to key-required providers without a key —
+  // OpenCode Zen free models run live with no key at all.
+  const demo = PROVIDERS[opts.provider].needsKey && opts.apiKey.trim().length === 0;
   const mode: "live" | "demo" = demo ? "demo" : "live";
   const model = demo ? "heuristic-v2 (demo)" : opts.model;
 
@@ -87,7 +92,7 @@ export async function runAnalysis(
           analysis = analyzeItemSimulated(item.content);
           recordCall(run.metrics, { latencyMs: performance.now() - t0, inputTokens: 0, outputTokens: 0 });
         } else {
-          const cfg: LlmConfig = { apiKey: opts.apiKey, model: opts.model };
+          const cfg: LlmConfig = { provider: opts.provider, apiKey: opts.apiKey, model: opts.model };
           const cacheKey = appCache.generateKey("itemAnalysis", 2, item.content);
           const t1 = performance.now();
           if (appCache.has(cacheKey)) {
@@ -136,7 +141,7 @@ export async function runAnalysis(
       await sleep(420, opts.signal);
     }
   } else {
-    const cfg: LlmConfig = { apiKey: opts.apiKey, model: opts.model };
+    const cfg: LlmConfig = { provider: opts.provider, apiKey: opts.apiKey, model: opts.model };
     const numbered = contents.map((c, i) => `${i + 1}. "${c}"`).join("\n");
 
     cb.onPhase("pain_points");
@@ -179,7 +184,7 @@ export async function runAnalysis(
 
   run.insights = insights;
   run.items = run.items.map((it) => ({ ...it, status: it.analysis ? "done" : it.status }));
-  finalizeCost(run.metrics, opts.model);
+  finalizeCost(run.metrics, opts.provider, opts.model);
   run.durationMs = performance.now() - start;
   run.status = "completed";
   run.phase = "done";

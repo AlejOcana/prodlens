@@ -32,7 +32,9 @@ Paste raw user feedback (reviews, tickets, NPS comments) and ProdLens:
 - **Vite 8**
 - **Motion** for progressive, staggered UI updates
 - **Zod** for output validation
-- **Vitest** — 35 unit tests covering cache, metrics, prompt validation and the heuristic engine
+- **Vitest** — 36 unit tests covering cache, metrics, prompt validation and the heuristic engine
+- **OpenCode Zen** (default provider — free models) and OpenAI, switchable in Settings
+- Dark + light theme with system detection, no-flash boot and localStorage persistence
 - Self-hosted fonts (Manrope, Inter, JetBrains Mono) · zero UI libraries · hand-rolled SVG charts
 
 ## Run it
@@ -44,7 +46,7 @@ pnpm test       # 35 unit tests
 pnpm build      # production build
 ```
 
-Demo mode works with zero configuration. For live LLM analysis, paste an OpenAI API key in **Settings** (stored only in your browser's localStorage).
+Demo mode works with zero configuration. For live LLM analysis, ProdLens defaults to **OpenCode Zen** (free models — create a free key at [opencode.ai/auth](https://opencode.ai/auth)) or switch to your own OpenAI key in **Settings**. Keys are stored only in your browser's localStorage.
 
 ## Architecture
 

@@ -3,7 +3,6 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useRef } fro
 import type { ReactNode } from "react";
 import { runAnalysis } from "./pipeline";
 import type { AnalysisRun, AnalyzedItem, RunMetrics, RunPhase, Settings } from "./types";
-
 export type View = "analyze" | "insights" | "settings";
 
 export interface HistoryEntry {
@@ -40,7 +39,17 @@ type Action =
   | { type: "HYDRATE"; settings: Settings; run: AnalysisRun | null; history: HistoryEntry[] }
   | { type: "CLEAR_DATA" };
 
-const DEFAULT_SETTINGS: Settings = { apiKey: "", model: "gpt-4o-mini" };
+const DEFAULT_SETTINGS: Settings = { provider: "opencode-zen", apiKey: "", model: "big-pickle" };
+
+/** Migrate persisted settings from older versions (adds provider, validates model). */
+function normalizeSettings(raw: Partial<Settings> | null | undefined): Settings {
+  const provider = raw?.provider === "openai" ? "openai" : "opencode-zen";
+  let model = typeof raw?.model === "string" && raw.model ? raw.model : DEFAULT_SETTINGS.model;
+  // settings persisted before the Zen provider existed may carry an OpenAI model
+  if (provider === "opencode-zen" && /^gpt-/.test(model)) model = DEFAULT_SETTINGS.model;
+  const apiKey = typeof raw?.apiKey === "string" ? raw.apiKey : "";
+  return { provider, apiKey, model };
+}
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
@@ -145,7 +154,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     dispatch({
       type: "HYDRATE",
-      settings: loadJson<Settings>(LS_SETTINGS, DEFAULT_SETTINGS),
+      settings: normalizeSettings(loadJson<Partial<Settings>>(LS_SETTINGS, {})),
       run: loadJson<AnalysisRun | null>(LS_RUN, null),
       history: loadJson<HistoryEntry[]>(LS_HISTORY, []),
     });
@@ -173,13 +182,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const controller = new AbortController();
         abortRef.current = controller;
         const id = `run_${Date.now().toString(36)}`;
+        const demo = state.settings.provider === "openai" && !state.settings.apiKey;
         dispatch({
           type: "RUN_START",
           run: {
             id,
             createdAt: new Date().toISOString(),
-            model: state.settings.apiKey ? state.settings.model : "heuristic-v2 (demo)",
-            mode: state.settings.apiKey ? "live" : "demo",
+            model: demo ? "heuristic-v2 (demo)" : state.settings.model,
+            mode: demo ? "demo" : "live",
             status: "running",
             phase: "items",
             items: items.map((item) => ({ item, status: "queued" as const })),
@@ -199,7 +209,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
         try {
           const run = await runAnalysis(
             items,
-            { model: state.settings.model, apiKey: state.settings.apiKey, signal: controller.signal },
+            {
+              provider: state.settings.provider,
+              model: state.settings.model,
+              apiKey: state.settings.apiKey,
+              signal: controller.signal,
+            },
             {
               onItem: (index, update) => dispatch({ type: "RUN_ITEM", index, update }),
               onPhase: (phase) => dispatch({ type: "RUN_PHASE", phase }),

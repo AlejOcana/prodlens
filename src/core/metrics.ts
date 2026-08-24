@@ -1,6 +1,6 @@
 /** Run metrics: tokens, latency, cost estimation, cache and degradation tracking. */
 import { modelPricing } from "./types";
-import type { RunMetrics } from "./types";
+import type { ProviderId, RunMetrics } from "./types";
 
 export function emptyMetrics(): RunMetrics {
   return {
@@ -20,8 +20,13 @@ export function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);
 }
 
-export function estimateCostUsd(model: string, inputTokens: number, outputTokens: number): number {
-  const { priceIn, priceOut } = modelPricing(model);
+export function estimateCostUsd(
+  provider: ProviderId,
+  model: string,
+  inputTokens: number,
+  outputTokens: number,
+): number {
+  const { priceIn, priceOut } = modelPricing(provider, model);
   return (inputTokens / 1_000_000) * priceIn + (outputTokens / 1_000_000) * priceOut;
 }
 
@@ -41,8 +46,8 @@ export function recordCall(
   if (opts.degraded) metrics.degraded++;
 }
 
-export function finalizeCost(metrics: RunMetrics, model: string): void {
-  metrics.estimatedCostUsd = estimateCostUsd(model, metrics.inputTokens, metrics.outputTokens);
+export function finalizeCost(metrics: RunMetrics, provider: ProviderId, model: string): void {
+  metrics.estimatedCostUsd = estimateCostUsd(provider, model, metrics.inputTokens, metrics.outputTokens);
 }
 
 export function formatUsd(usd: number): string {
